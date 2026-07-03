@@ -5,6 +5,6 @@ import java.sql.SQLException;
 
 public class ConexaoRepositorio {
         public static Connection connection () throws SQLException {
-            return DriverManager.getConnection("jdbc:mysql://sql3.freesqldatabase.com:3306/sql3831488","sql3831488","yKc3A9uj37");
+            return DriverManager.getConnection("jdbc:mysql://sql5.freesqldatabase.com:3306/sql5832132","sql5832132","Ria7VXJwBP");
         }
 }

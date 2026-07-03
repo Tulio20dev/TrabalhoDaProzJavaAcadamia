@@ -13,7 +13,7 @@ public class AdiministradorCRUDRepositorio {
 
         // CREATE
         public void criar(AdiministradorModelo adiministradorModelo) {
-            String sql = "INSERT INTO ADMINISTRADOR (nome, email, telefone, cpf, senha) VALUES (?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO administrador (nome, email, telefone, cpf, senha) VALUES (?, ?, ?, ?, ?)";
 
             try (Connection conn = ConexaoRepositorio.connection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -33,7 +33,7 @@ public class AdiministradorCRUDRepositorio {
 
         //  READ
         public AdiministradorModelo selecionarPorCpf(String cpf) {
-            String sql = "SELECT * FROM ADMINISTRADOR WHERE cpf = ?";
+            String sql = "SELECT * FROM administrador WHERE cpf = ?";
             AdiministradorModelo adiministradorModelo = null;
             try (Connection conn = ConexaoRepositorio.connection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -55,7 +55,7 @@ public class AdiministradorCRUDRepositorio {
         }
 
         public List<AdiministradorModelo> selecionar() {
-            String sql = "SELECT * FROM ADMINISTRADOR";
+            String sql = "SELECT * FROM administrador";
             List<AdiministradorModelo> adiministradorModeloList = new LinkedList<>();
             try (Connection conn = ConexaoRepositorio.connection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -75,7 +75,7 @@ public class AdiministradorCRUDRepositorio {
 
         // UPDATE
         public void atualizar(AdiministradorModelo adiministradorModelo) {
-            String sql = "UPDATE ADMINISTRADOR SET nome=?, email=?, telefone=?, senha=? WHERE cpf=?";
+            String sql = "UPDATE administrador SET nome=?, email=?, telefone=?, senha=? WHERE cpf=?";
 
             try (Connection conn = ConexaoRepositorio.connection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -96,7 +96,7 @@ public class AdiministradorCRUDRepositorio {
 
         // DELETE
         public void deletar(String cpf) {
-            String sql = "DELETE FROM ADMINISTRADOR WHERE cpf = ?";
+            String sql = "DELETE FROM administrador WHERE cpf = ?";
 
             try (Connection conn = ConexaoRepositorio.connection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {

@@ -14,7 +14,7 @@ public class ProfessorCRUDRepositorio {
 
     // CREATE
     public void criar(ProfessorModelo professorModelo) {
-        String sql = "INSERT INTO PROFESSOR (nome, email, telefone, cpf, senha) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO professor (nome, email, telefone, cpf, senha) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = ConexaoRepositorio.connection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -34,7 +34,7 @@ public class ProfessorCRUDRepositorio {
 
     // READ POR CPF
     public ProfessorModelo selecionarPorCpf(String cpf) {
-        String sql = "SELECT * FROM PROFESSOR WHERE cpf = ?";
+        String sql = "SELECT * FROM professor WHERE cpf = ?";
         ProfessorModelo professorModelo = null;
 
         try (Connection conn = ConexaoRepositorio.connection();
@@ -66,7 +66,7 @@ public class ProfessorCRUDRepositorio {
 
     // READ TODOS
     public List<ProfessorModelo> selecionar() {
-        String sql = "SELECT * FROM PROFESSOR";
+        String sql = "SELECT * FROM professor";
         List<ProfessorModelo> professorModeloList = new LinkedList<>();
 
         try (Connection conn = ConexaoRepositorio.connection();
@@ -92,7 +92,7 @@ public class ProfessorCRUDRepositorio {
 
     // UPDATE
     public void atualizar(ProfessorModelo professorModelo) {
-        String sql = "UPDATE PROFESSOR SET nome = ?, email = ?, telefone = ?, senha = ? WHERE cpf = ?";
+        String sql = "UPDATE professor SET nome = ?, email = ?, telefone = ?, senha = ? WHERE cpf = ?";
 
         try (Connection conn = ConexaoRepositorio.connection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -112,7 +112,7 @@ public class ProfessorCRUDRepositorio {
 
     // DELETE
     public void deletar(String cpf) {
-        String sql = "DELETE FROM PROFESSOR WHERE cpf = ?";
+        String sql = "DELETE FROM professor WHERE cpf = ?";
 
         try (Connection conn = ConexaoRepositorio.connection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
